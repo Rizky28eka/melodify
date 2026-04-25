@@ -8,6 +8,9 @@ import '../../widget/songs_row.dart';
 import '../../widget/title_section.dart';
 import '../../widget/view_all_section.dart';
 import '../../models/home_model.dart';
+import '../charts/top_charts_page.dart';
+import '../moods/moods_hub_page.dart';
+import '../charts/new_releases_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -83,6 +86,17 @@ class _HomePageState extends State<HomePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _buildQuickAction("Charts", Icons.insert_chart_outlined, () => Get.to(() => const TopChartsPage())),
+                  _buildQuickAction("Moods", Icons.mood, () => Get.to(() => const MoodsHubPage())),
+                  _buildQuickAction("New", Icons.fiber_new_outlined, () => Get.to(() => const NewReleasesPage())),
+                ],
+              ),
+            ),
             const TitleSection(title: "Hot Recommended"),
             SizedBox(
               height: 190,
@@ -142,6 +156,26 @@ class _HomePageState extends State<HomePage> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildQuickAction(String title, IconData icon, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+              color: TColor.primary.withOpacity(0.1),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: TColor.primary, size: 28),
+          ),
+          const SizedBox(height: 8),
+          Text(title, style: TextStyle(color: TColor.primaryText, fontSize: 12)),
+        ],
       ),
     );
   }

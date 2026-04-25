@@ -4,8 +4,16 @@ import '../../AppStyle.dart';
 import '../../models/splash_model.dart';
 import '../../widget/icon_text_row.dart';
 import '../home/home_page.dart';
-import '../settings/settings_page.dart';
 import '../songs/songs_page.dart';
+import '../settings/settings_page.dart';
+import '../search/search_page.dart';
+import '../downloads/downloads_page.dart';
+import '../profile/profile_page.dart';
+import '../charts/top_charts_page.dart';
+import '../moods/moods_hub_page.dart';
+import '../premium/premium_hub_page.dart';
+import '../podcasts/podcasts_hub_page.dart';
+import '../stats/melodify_wrapped_page.dart';
 
 class SlideTabPage extends StatefulWidget {
   const SlideTabPage({super.key});
@@ -23,7 +31,7 @@ class _SlideTabPageState extends State<SlideTabPage>
   void initState() {
     // TODO: implement initState
     super.initState();
-    controller = TabController(length: 3, vsync: this);
+    controller = TabController(length: 5, vsync: this);
 
     controller?.addListener(() {
       selectTab = controller?.index ?? 0;
@@ -115,6 +123,71 @@ class _SlideTabPageState extends State<SlideTabPage>
               onTap: () {},
             ),
             IconTextRow(
+              title: "Search",
+              icon: "assets/img/search.png",
+              onTap: () {
+                controller?.animateTo(2);
+                splashVM.closeDrawer();
+              },
+            ),
+            IconTextRow(
+              title: "Downloads",
+              icon: "assets/img/s_audio.png",
+              onTap: () {
+                controller?.animateTo(3);
+                splashVM.closeDrawer();
+              },
+            ),
+            IconTextRow(
+              title: "Profile",
+              icon: "assets/img/s_menu.png",
+              onTap: () {
+                controller?.animateTo(4);
+                splashVM.closeDrawer();
+              },
+            ),
+            IconTextRow(
+              title: "Top Charts",
+              icon: "assets/img/play_eq.png",
+              onTap: () {
+                Get.to(() => const TopChartsPage());
+                splashVM.closeDrawer();
+              },
+            ),
+            IconTextRow(
+              title: "Moods",
+              icon: "assets/img/m_ring_cut.png",
+              onTap: () {
+                Get.to(() => const MoodsHubPage());
+                splashVM.closeDrawer();
+              },
+            ),
+            IconTextRow(
+              title: "Podcasts",
+              icon: "assets/img/s_audio.png",
+              onTap: () {
+                Get.to(() => const PodcastsHubPage());
+                splashVM.closeDrawer();
+              },
+            ),
+            IconTextRow(
+              title: "Wrapped",
+              icon: "assets/img/m_theme.png",
+              onTap: () {
+                Get.to(() => const MelodifyWrappedPage());
+                splashVM.closeDrawer();
+              },
+            ),
+            IconTextRow(
+              title: "Premium",
+              icon: "assets/img/fav.png",
+              onTap: () {
+                Get.to(() => const PremiumHubPage());
+                splashVM.closeDrawer();
+              },
+            ),
+            const Divider(color: Colors.white12, height: 1),
+            IconTextRow(
               title: "Ringtone Cutter",
               icon: "assets/img/m_ring_cut.png",
               onTap: () {},
@@ -144,12 +217,27 @@ class _SlideTabPageState extends State<SlideTabPage>
               icon: "assets/img/m_scan_media.png",
               onTap: () {},
             ),
+            const Divider(color: Colors.white12, height: 1),
+            IconTextRow(
+              title: "Settings",
+              icon: "assets/img/setting_tab.png",
+              onTap: () {
+                Get.to(() => const SettingsPage());
+                splashVM.closeDrawer();
+              },
+            ),
           ],
         ),
       ),
       body: TabBarView(
         controller: controller,
-        children: const [HomePage(), SongsPage(), SettingsPage()],
+        children: const [
+          HomePage(),
+          SongsPage(),
+          SearchPage(),
+          DownloadsPage(),
+          ProfilePage()
+        ],
       ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
@@ -195,13 +283,30 @@ class _SlideTabPageState extends State<SlideTabPage>
                 ),
               ),
               Tab(
-                text: "Settings",
+                text: "Search",
                 icon: Image.asset(
-                  selectTab == 2
-                      ? "assets/img/songs_tab.png"
-                      : "assets/img/setting_tab_un.png",
+                  "assets/img/search.png",
                   width: 20,
                   height: 20,
+                  color: selectTab == 2 ? TColor.primary : TColor.primaryText28,
+                ),
+              ),
+              Tab(
+                text: "Downloads",
+                icon: Image.asset(
+                  "assets/img/s_audio.png",
+                  width: 20,
+                  height: 20,
+                  color: selectTab == 3 ? TColor.primary : TColor.primaryText28,
+                ),
+              ),
+              Tab(
+                text: "Profile",
+                icon: Image.asset(
+                  "assets/img/s_menu.png",
+                  width: 20,
+                  height: 20,
+                  color: selectTab == 4 ? TColor.primary : TColor.primaryText28,
                 ),
               ),
             ],
