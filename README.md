@@ -1,135 +1,95 @@
-# 🎵 Melodify - Premium Music Platform
+<div align="right">
 
-Melodify is a premium music player and discovery application built with Flutter. It offers a state-of-the-art user interface, smooth transitions, and a comprehensive suite of features for an unparalleled listening experience.
+**English** · [Bahasa Indonesia](README.id.md)
 
-**Project Goal**: To provide a comprehensive audio entertainment solution focusing on personalization, listener analytics, and social interaction.
+</div>
 
-⸻
+# Melodify: music streaming and discovery app
 
-## 📌 Overview / Background
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)](#tech-stack)
+[![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)](#tech-stack)
+[![GetX](https://img.shields.io/badge/GetX-8A2BE2?style=flat-square)](#tech-stack)
 
-- **Background**: Many local music player apps suffer from rigid UIs and very limited feature sets.
-- **Why this project was built**: To demonstrate that a music application can possess premium aesthetics while maintaining rich, scalable functionality.
-- **Solution Offered**: Intuitive navigation, annual "Wrapped" analytics, mood-based discovery, and podcast support within a cohesive ecosystem.
+Melodify is a large music app interface with more than forty pages. It covers charts and weekly discovery, mood stations, albums and artists, a player with equaliser and driver mode, yearly Wrapped statistics, friends' activity, podcasts and a premium hub.
 
-⸻
+**Product form:** a mobile app for Android and iOS. Audio plays through just_audio, while catalogue and statistics use sample data.
 
-## 📌 Features
+## Table of contents
 
-### 🌟 Discovery & Charts
+- [Background](#background)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Tech stack](#tech-stack)
+- [Testing](#testing)
+- [Status](#status)
+- [Getting started](#getting-started)
+- [Author](#author)
 
-- **Top Charts Hub**: Quick access to Global Top 50, Viral 50, and New Releases.
-- **Discovery Weekly**: Personalized "Made for You" recommendation algorithms.
-- **New Releases**: Explore the latest albums and singles released this week.
+## Background
 
-### 🧘 Moods & Activities
+Many music players stop at a song list. This project explores what a full streaming product looks like, with discovery, personal analytics and social features, and organises it with GetX controllers and get_it.
 
-- **Mood Discovery**: Choose music based on activity (Focus, Workout, Sleep, Party, Travel, Chill).
-- **Themed Stations**: Custom interfaces tailored to the user's mood (e.g., Zen for Sleep, Energetic for Workout).
+## Features
 
-### 📊 Statistics & Analytics
+**Discovery**
+- Top charts, Discovery Weekly and new releases.
+- Mood stations such as focus, workout, sleep and party.
 
-- **Melodify Wrapped**: A high-impact visual summary of your yearly listening habits.
-- **Top Artists Analytics**: Deep insights into your most-listened-to artists and peak listening hours.
-- **Listening History**: A chronological log of played tracks grouped by date.
+**Library and player**
+- Albums, artists, all songs and downloads.
+- Player with equaliser, Behind the Song and driver mode.
 
-### 👥 Social & Community
+**Insights and social**
+- Melodify Wrapped, top artists and listening history.
+- Friends' activity, friend profiles and shared playlists.
 
-- **Friends Activity**: Real-time feed of what your friends are currently listening to.
-- **Friend Profiles**: Peek into friends' music tastes and public playlists.
-- **Shared Playlists**: Collaborate on playlists with other users.
+**Extras**
+- Podcasts, premium plans and a theme store.
 
-### 💎 Premium & Extras
+## Architecture
 
-- **Premium Hub**: Exclusive subscription plans for ad-free listening and HQ audio.
-- **Theme Store**: Customize the app's visuals with Glassmorphism or Neon themes.
-- **Podcasts Hub**: Popular podcast catalog and episode management.
-
-⸻
-
-## 📌 Tech Stack
-
-- **Framework**: Flutter (Dart)
-- **State Management**: GetX (for reactivity and navigation)
-- **Service Locator**: get_it
-- **Styling**: Custom AppStyle & TColor palette
-- **Assets**: Lottie Animations, High-Res PNG Icons
-
-⸻
-
-## 📌 System Architecture
-
-The application follows a **Feature-based MVC** architecture managed by **GetX**:
-
-- **View**: The `lib/pages/` folder contains all UI layers.
-- **Controller/Model**: The `lib/models/` folder manages business logic and reactive data.
-- **Widgets**: The `lib/widget/` folder for reusable UI components.
-
-⸻
-
-## 📌 Installation Guide
-
-- **Requirements**:
-  - Flutter SDK (v3.0.0 or later)
-  - CocoaPods (for macOS/iOS users)
-  - Android Studio / Xcode
-
-- **Step-by-step**:
-  1. Clone this repository.
-  2. Run `flutter pub get` in the terminal to download dependencies.
-  3. For iOS, run `cd ios && pod install`.
-  4. Launch the app with `flutter run`.
-
-⸻
-
-## 📌 Usage
-
-1.  **Splash Screen**: The app starts with the Melodify logo for 3 seconds.
-2.  **Main Navigation**: Use the Bottom Tab to switch between Home, Songs, Search, Downloads, and Profile.
-3.  **Explore**: Open the Drawer (sidebar) to access specialized features like **Wrapped**, **Podcasts**, or the **Premium Hub**.
-4.  **Playback**: Tap any song to open the **Main Player** with full controls (Equalizer, Lyrics, Queue).
-
-⸻
-
-## 📌 Folder Structure
-
-```text
-lib/
-├── pages/             # All application pages (Charts, Moods, Stats, etc.)
-├── models/            # Logic & State Management using GetX
-├── widget/            # Reusable components (Song Row, Playlist Cell, etc.)
-├── AppStyle.dart      # Global styling, colors (TColor), and themes
-└── main.dart          # Application entry point
+```mermaid
+flowchart LR
+    U["User"] --> S["Flutter pages"]
+    S --> C["GetX controllers<br/>get_it services"]
+    C --> A["Audio service<br/>just_audio, audio_service"]
+    C --> D["Sample catalogue and stats"]
 ```
 
-⸻
+## Tech stack
 
-## 📌 Roadmap / Future Development
+| Layer | Technology |
+| --- | --- |
+| Language and framework | Flutter, Dart (SDK `^3.8.0`) |
+| State management | GetX |
+| Dependency injection | get_it |
+| Interface | cached_network_image |
+| Media | audio_service, just_audio |
 
-- [ ] Firebase Auth & Firestore integration for cloud sync.
-- [ ] Real offline local storage implementation (Hive/SQFlite).
-- [ ] Spotify/YouTube Music API integration.
-- [ ] AI Chatbot for music recommendations via voice commands.
+## Testing
 
-⸻
+No project tests yet. The only test is the counter test that `flutter create` generates, and it does not match this app.
 
-## 📌 Contributing
+## Status
 
-1. Fork the Project.
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`).
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`).
-4. Push to the Branch (`git push origin feature/AmazingFeature`).
-5. Open a Pull Request.
+A UI and product study for portfolio use. Catalogue, statistics and social data are samples; there is no streaming back end or accounts.
 
-⸻
+## Getting started
 
-## 📌 License
+### Requirements
 
-Distributed under the **MIT License**. See `LICENSE` for more information.
+- Flutter 3.32 or a later 3.x release (Dart SDK `^3.8.0`)
 
-⸻
+### Run
 
-## 📌 Author / Credits
+```bash
+git clone https://github.com/Rizky28eka/melodify.git
+cd melodify
+flutter pub get
+flutter run
+```
 
-- **Rizky Eka** - Lead Developer
-- Contact: [rizky28eka@gmail.com](mailto:rizky28eka@gmail.com)
+## Author
+
+**Rizky Eka Haryadi**  
+[GitHub](https://github.com/Rizky28eka) · [LinkedIn](https://www.linkedin.com/in/rizky28eka/) · [Portfolio](https://heyeka.io)
